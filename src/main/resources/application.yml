@@ -25,3 +25,9 @@ app:
   jwt:
     secret: s-and-e-texas-services-jwt-secret-key-must-be-at-least-256-bits-long-hs256
     expiration-ms: 86400000  # 24 hours
+
+stripe:
+  secret-key: ${STRIPE_SECRET_KEY:sk_test_placeholder}
+  webhook-secret: ${STRIPE_WEBHOOK_SECRET:whsec_placeholder}
+  success-url: ${STRIPE_SUCCESS_URL:http://localhost:5173/maintenance-manager-ui/#/invoices/{invoiceId}?payment=success}
+  cancel-url: ${STRIPE_CANCEL_URL:http://localhost:5173/maintenance-manager-ui/#/invoices/{invoiceId}?payment=cancelled}

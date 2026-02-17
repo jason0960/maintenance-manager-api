@@ -20,15 +20,15 @@ public class PropertyService {
     public List<PropertyResponse> getProperties(User user) {
         switch (user.getRole()) {
             case ADMIN -> {
-                return propertyRepository.findByCompanyId(user.getCompany().getId())
+                return propertyRepository.findByCompanyIdWithUnits(user.getCompany().getId())
                         .stream()
-                        .map(PropertyResponse::fromWithoutUnits)
+                        .map(PropertyResponse::from)
                         .toList();
             }
             case PROPERTY_MANAGER -> {
-                return propertyRepository.findByManagerId(user.getId())
+                return propertyRepository.findByManagerIdWithUnits(user.getId())
                         .stream()
-                        .map(PropertyResponse::fromWithoutUnits)
+                        .map(PropertyResponse::from)
                         .toList();
             }
             default -> throw new com.setservicesinc.api.exception.BadRequestException("Access denied");
